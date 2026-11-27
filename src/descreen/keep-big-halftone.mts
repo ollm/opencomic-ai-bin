@@ -37,7 +37,7 @@ interface Tile {
 
 async function loadImage(source: string): Promise<Image> {
 
-	const {data, info} = await OpenComicAI.sharp(source).grayscale().raw().toBuffer({resolveWithObject: true});
+	const {data, info} = await OpenComicAI.sharp(source).extractChannel(1).raw().toBuffer({resolveWithObject: true});
 
 	return {
 		data: data,
@@ -645,4 +645,5 @@ async function keep(source: string, dest: string, options: OpenComicAIKeepBigHal
 export default {
 	keep,
 	histogram,
+	set debug(value: boolean) {debug = value;}
 }

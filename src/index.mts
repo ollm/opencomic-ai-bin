@@ -96,6 +96,7 @@ const tileMemoryProfiles = {
 	MoSRV2_PS_Quality: '128:408,256:424,512:543,1024:793',
 	MoSRV2_Multiscale: '128:172,256:412,512:1322,1024:3139', // Only tested in scale 1x
 	MoSRV2_Multiscale_Fast: '128:141,256:189,512:446,1024:1037', // Only tested in scale 1x
+	MoSRV2_Multiscale_Mask_Fast: '128:32,256:51,512:96,1024:266', // Only tested in scale 1x
 	Compact: '128:41,256:201,512:573,1024:1026',
 	ESRGAN: '128:291,256:558,512:1543',
 	ESRGAN_Upscale: '128:970,256:2963',
@@ -1017,6 +1018,19 @@ let models: Record<ModelType, Record<string, ModelObject>> = {
 				'opencomic-ai-descreen-mask-fast-v3-256.param',
 			],
 		},
+		'opencomic-ai-descreen-mask-fast-v4': {
+			name: 'OpenComic AI Descreen Mask Fast v4',
+			upscaler: 'upscayl',
+			tileSizeFromMem: tileMemoryProfiles.MoSRV2_Multiscale_Mask_Fast,
+			scales: [1],
+			noise: undefined,
+			latency: 0,
+			folder: './models',
+			files: [
+				'opencomic-ai-descreen-mask-fast-v4.bin',
+				'opencomic-ai-descreen-mask-fast-v4.param',
+			],
+		},
 	},
 	panels: {
 		'opencomic-ai-panels-fast-1024-channels-inverted-v4': {
@@ -1242,7 +1256,7 @@ interface Daemon {
 }
 
 const DEFAULT_MODEL: Model = 'opencomic-ai-upscale-fast-v3';
-const DOWNLOADING_URL = 'https://raw.githubusercontent.com/ollm/opencomic-ai-models/ca1c17faabcb029a14b8bcabfc864227d6b9e2b2/models/';
+const DOWNLOADING_URL = 'https://raw.githubusercontent.com/ollm/opencomic-ai-models/3180b618612c0b3425f9de704917c9a9c53dacf3/models/';
 
 const DAEMON_UPSCALERS: Upscaler[] = ['upscayl'];
 

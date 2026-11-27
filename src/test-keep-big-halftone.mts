@@ -3,6 +3,7 @@ import fsp from 'node:fs/promises';
 import sharp from 'sharp';
 import OpenComicAI from './index.mjs';
 import {getArg, resolve} from './test-utils.mjs';
+import keepBigHalftone from './descreen/keep-big-halftone.mjs';
 
 async function deleteFiles(directory: string): Promise<void>
 {
@@ -22,6 +23,8 @@ const dest = resolve(getArg('--dest') || './debug');
 
 (async function(){
 
+	keepBigHalftone.debug = true;
+
 	await fsp.mkdir(dest, {recursive: true});
 	// await deleteFiles(dest);
 
@@ -39,7 +42,7 @@ const dest = resolve(getArg('--dest') || './debug');
 			model: model,
 			// tileSize: 512,
 			keepBigHalftone: {
-				model: 'opencomic-ai-descreen-mask-fast-v3-test-500000',
+				model: 'opencomic-ai-descreen-mask-fast-v4',
 				minSize: 2.5,
 				// tileSize: 5120,
 				tileSize: 512, // TODO: This is not necesary when auto tile size is implemented
