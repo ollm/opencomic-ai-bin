@@ -687,6 +687,7 @@ let models: Record<ModelType, Record<string, ModelObject>> = {
 			upscaler: 'upscayl',
 			tileSizeFromMem: tileMemoryProfiles.MoSRV2_Multiscale_Fast,
 			tileAlignment: 16,
+			fp32: true, // Workaround for NVIDIA GPUs. TODO: Remove once FP16 Vulkan errors on NVIDIA GPUs are resolved: https://github.com/ollm/opencomic-ai-bin/issues/1 and https://github.com/ollm/OpenComic/issues/504#issuecomment-6582748039
 			scales: [1],
 			noise: undefined,
 			latency: 0.82,
@@ -701,6 +702,7 @@ let models: Record<ModelType, Record<string, ModelObject>> = {
 			upscaler: 'upscayl',
 			tileSizeFromMem: tileMemoryProfiles.MoSRV2_Multiscale,
 			tileAlignment: 16,
+			fp32: true, // Workaround for NVIDIA GPUs. TODO: Remove once FP16 Vulkan errors on NVIDIA GPUs are resolved: https://github.com/ollm/opencomic-ai-bin/issues/1 and https://github.com/ollm/OpenComic/issues/504#issuecomment-6582748039
 			scales: [1],
 			noise: undefined,
 			latency: 2.5,
@@ -850,6 +852,7 @@ let models: Record<ModelType, Record<string, ModelObject>> = {
 			upscaler: 'upscayl',
 			tileSizeFromMem: tileMemoryProfiles.MoSRV2_Multiscale_Fast,
 			tileAlignment: 16,
+			fp32: true, // Workaround for NVIDIA GPUs. TODO: Remove once FP16 Vulkan errors on NVIDIA GPUs are resolved: https://github.com/ollm/opencomic-ai-bin/issues/1 and https://github.com/ollm/OpenComic/issues/504#issuecomment-6582748039
 			scales: [1],
 			noise: undefined,
 			latency: 0.5,
@@ -864,6 +867,7 @@ let models: Record<ModelType, Record<string, ModelObject>> = {
 			upscaler: 'upscayl',
 			tileSizeFromMem: tileMemoryProfiles.MoSRV2_Multiscale,
 			tileAlignment: 16,
+			fp32: true, // Workaround for NVIDIA GPUs. TODO: Remove once FP16 Vulkan errors on NVIDIA GPUs are resolved: https://github.com/ollm/opencomic-ai-bin/issues/1 and https://github.com/ollm/OpenComic/issues/504#issuecomment-6582748039
 			scales: [1],
 			noise: undefined,
 			latency: 2.97,
@@ -1050,6 +1054,8 @@ let models: Record<ModelType, Record<string, ModelObject>> = {
 			name: 'OpenComic AI Descreen Mask Fast v4',
 			upscaler: 'upscayl',
 			tileSizeFromMem: tileMemoryProfiles.MoSRV2_Multiscale_Mask_Fast,
+			tileAlignment: 16,
+			fp32: true, // Workaround for NVIDIA GPUs. TODO: Remove once FP16 Vulkan errors on NVIDIA GPUs are resolved: https://github.com/ollm/opencomic-ai-bin/issues/1 and https://github.com/ollm/OpenComic/issues/504#issuecomment-6582748039
 			scales: [1],
 			noise: undefined,
 			latency: 0,
@@ -1066,7 +1072,7 @@ let models: Record<ModelType, Record<string, ModelObject>> = {
 			upscaler: 'upscayl',
 			tileSize: 1024,
 			tileAlignment: 16,
-			fp32: true,
+			fp32: true, // Workaround for NVIDIA GPUs. TODO: Remove once FP16 Vulkan errors on NVIDIA GPUs are resolved: https://github.com/ollm/opencomic-ai-bin/issues/1 and https://github.com/ollm/OpenComic/issues/504#issuecomment-6582748039
 			scales: [1],
 			noise: undefined,
 			latency: 0,
