@@ -866,7 +866,7 @@ let models: Record<ModelType, Record<string, ModelObject>> = {
 			tileAlignment: 16,
 			scales: [1],
 			noise: undefined,
-			latency: 0.5,
+			latency: 2.97,
 			folder: './models',
 			files: [
 				'opencomic-ai-artifact-removal-balanced-v4-preview.bin',
