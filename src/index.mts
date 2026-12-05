@@ -845,6 +845,34 @@ let models: Record<ModelType, Record<string, ModelObject>> = {
 		},
 	},
 	'artifact-removal': {
+		'opencomic-ai-artifact-removal-fast-v4-preview': {
+			name: 'OpenComic AI Artifact Removal Fast v4 Preview',
+			upscaler: 'upscayl',
+			tileSizeFromMem: tileMemoryProfiles.MoSRV2_Multiscale_Fast,
+			tileAlignment: 16,
+			scales: [1],
+			noise: undefined,
+			latency: 0.5,
+			folder: './models',
+			files: [
+				'opencomic-ai-artifact-removal-fast-v4-preview.bin',
+				'opencomic-ai-artifact-removal-fast-v4-preview.param',
+			],
+		},
+		'opencomic-ai-artifact-removal-balanced-v4-preview': {
+			name: 'OpenComic AI Artifact Removal Balanced v4 Preview',
+			upscaler: 'upscayl',
+			tileSizeFromMem: tileMemoryProfiles.MoSRV2_Multiscale,
+			tileAlignment: 16,
+			scales: [1],
+			noise: undefined,
+			latency: 0.5,
+			folder: './models',
+			files: [
+				'opencomic-ai-artifact-removal-balanced-v4-preview.bin',
+				'opencomic-ai-artifact-removal-balanced-v4-preview.param',
+			],
+		},
 		'opencomic-ai-artifact-removal-balanced-v3-ps': {
 			name: 'OpenComic AI Artifact Removal Balanced v3',
 			upscaler: 'upscayl',
@@ -1256,7 +1284,7 @@ interface Daemon {
 }
 
 const DEFAULT_MODEL: Model = 'opencomic-ai-upscale-fast-v3';
-const DOWNLOADING_URL = 'https://raw.githubusercontent.com/ollm/opencomic-ai-models/3180b618612c0b3425f9de704917c9a9c53dacf3/models/';
+const DOWNLOADING_URL = 'https://raw.githubusercontent.com/ollm/opencomic-ai-models/d4b4d4e37c7733427a1a8b826d16394703f9a262/models/';
 
 const DAEMON_UPSCALERS: Upscaler[] = ['upscayl'];
 

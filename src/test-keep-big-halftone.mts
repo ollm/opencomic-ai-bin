@@ -47,7 +47,7 @@ const dest = resolve(getArg('--dest') || './debug');
 				// tileSize: 5120,
 				tileSize: 512, // TODO: This is not necesary when auto tile size is implemented
 				artifactRemoval: {
-					model: 'opencomic-ai-artifact-removal-compact',
+					model: 'opencomic-ai-artifact-removal-fast-v4-preview',
 				},
 			},
 		},

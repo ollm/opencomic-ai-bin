@@ -1,6 +1,6 @@
 {
 	"name": "opencomic-ai-bin",
-	"version": "1.6.2",
+	"version": "1.6.3",
 	"description": "Upscale and dehalftone images using AI models like Real-CUGAN, Real-ESRGAN, Waifu2x and Upscayl.",
 	"main": "index.mts",
 	"type": "module",
@@ -41,12 +41,12 @@
 	],
 	"devDependencies": {
 		"@rollup/plugin-typescript": "^12.3.1",
-		"@types/node": "^26.6.6",
-		"rollup": "^4.68.7",
+		"@types/node": "^26.6.11",
+		"rollup": "^4.70.0",
 		"rollup-plugin-dts": "^6.5.1",
 		"typescript": "^6.0.3"
 	},
 	"dependencies": {
-		"oslllo-potrace": "^5.0.0"
+		"oslllo-potrace": "^6.0.0"
 	}
 }
